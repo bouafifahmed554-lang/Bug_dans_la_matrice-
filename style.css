@@ -1,0 +1,3157 @@
+/* =========================================================
+   NUIT DE L'INFO 2026 · UN VOYAGE À TRAVERS LE TEMPS
+   Un seul fichier CSS pour les trois époques, avec un même
+   univers visuel (celui du Futur) : nuit étoilée, palette CESI
+   (jaune électrique, noir, lavande, blanc, gris clair, corail),
+   polices Instrument Serif / Geist / Geist Mono, animations.
+
+   1. Thème commun, ambiance et menu du temps
+   2. LE PASSÉ   — Fatma   (limité à #epoque-passe)
+   3. LE PRÉSENT — Mariem  (limité à #epoque-present)
+   4. LE FUTUR   — quiz    (limité à #epoque-futur)
+   ========================================================= */
+
+/* =========================================================
+   1. THÈME COMMUN
+   ========================================================= */
+
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+:root {
+    --bg: #0d0d0d;
+    --surface: rgb(26 26 26 / 82%);
+    --surface-solid: #1a1a1a;
+    --surface-2: #222222;
+    --line: rgb(255 255 255 / 8%);
+    --line-2: rgb(255 255 255 / 14%);
+    --text: #ffffff;
+    --muted: #a39dbf;
+    --faint: #5e5a72;
+    --gold: #ffe600;
+    --gold-2: #f9e815;
+    --gold-ink: #1a1a1a;
+    --red: #e8728f;
+    --lavender: #ada3d3;
+    --light: #f2f2f2;
+
+    /* noms utilisés par les scripts d'origine (ex. barre à 104 %) */
+    --coral: #e8728f;
+    --yellow: #ffe600;
+    --black: #111111;
+
+    --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --mx: 50%;
+    --my: 30%;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse 80% 60% at 70% -10%, rgb(173 163 211 / 9%), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 0% 100%, rgb(255 230 0 / 6%), transparent 60%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--gold-ink);
+}
+
+/* ---------- Ambiance : ciel, halo, grain ---------- */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgb(255 230 0 / 7%), transparent 65%);
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Époques ---------- */
+
+.era:not(.is-active) {
+    display: none !important;
+}
+
+#epoque-passe > *,
+#epoque-present > * {
+    position: relative;
+    z-index: 2;
+}
+
+.era-enter {
+    animation: era-in 650ms var(--ease-out) both;
+}
+
+/* ---------- Effets communs (ajoutés par la section 5 du JS) ---------- */
+
+.fx-w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.35em);
+    animation: fx-word 700ms var(--ease-out) forwards;
+    animation-delay: var(--d);
+}
+
+.fx-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(6px);
+    transition:
+        opacity 800ms var(--ease-out),
+        transform 800ms var(--ease-out),
+        filter 800ms var(--ease-out);
+    transition-delay: calc(var(--fx-i, 0) * 90ms);
+}
+
+.fx-reveal.fx-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+/* ---------- Menu du temps ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    min-height: 76px;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
+    background: rgb(13 13 13 / 72%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.site-header * {
+    box-sizing: border-box;
+}
+
+.site-header .logo {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 360px;
+}
+
+.site-header .logo span {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.15em;
+    border-radius: 50%;
+    background: var(--gold);
+    color: transparent;
+    overflow: hidden;
+    vertical-align: baseline;
+    box-shadow: 0 0 14px var(--gold);
+    animation: fx-pulse 2.4s ease-in-out infinite;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 3%);
+}
+
+.site-header nav a {
+    position: relative;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    transition: color 250ms ease, background-color 250ms ease, box-shadow 300ms ease;
+}
+
+.site-header nav a:hover {
+    color: var(--text);
+    background: rgb(255 255 255 / 5%);
+}
+
+.site-header nav a.active {
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: var(--gold-ink);
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 30%), 0 8px 24px -8px rgb(255 230 0 / 60%);
+}
+
+.site-header nav a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---------- Animations communes ---------- */
+
+@keyframes era-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fx-word {
+    to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes fx-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes fx-rotate {
+    to { --angle: 360deg; }
+}
+
+@keyframes fx-shimmer {
+    0%, 100% { background-position: 100% 0; }
+    50% { background-position: 0% 0; }
+}
+
+@keyframes fx-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.8); }
+}
+
+@keyframes fx-ping {
+    0% { opacity: 0.8; transform: scale(1); }
+    100% { opacity: 0; transform: scale(3); }
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        flex-direction: column;
+        justify-content: center;
+        padding: 0.9rem 1rem;
+        gap: 0.7rem;
+    }
+
+    .site-header .logo {
+        max-width: 100%;
+        text-align: center;
+        font-size: 1.25rem;
+    }
+
+    .site-header nav a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+/* =========================================================
+   2. LE PASSÉ — Fatma
+   ========================================================= */
+
+#epoque-passe,
+#epoque-passe * {
+    box-sizing: border-box;
+}
+
+#epoque-passe h1,
+#epoque-passe h2,
+#epoque-passe h3,
+#epoque-passe h4,
+#epoque-passe p {
+    margin: 0;
+}
+
+/* ---------- Introduction ---------- */
+
+#epoque-passe .intro {
+    padding: clamp(4.5rem, 11vw, 8rem) 1.25rem clamp(3.5rem, 8vw, 6rem);
+    text-align: center;
+    background: radial-gradient(ellipse 60% 70% at 50% 0%, rgb(173 163 211 / 14%), transparent 70%);
+    border-bottom: 1px solid var(--line);
+}
+
+#epoque-passe .intro .small-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    animation: fx-rise 900ms var(--ease-out) both;
+}
+
+#epoque-passe .intro .small-title::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 0 rgb(255 230 0 / 60%);
+    content: "";
+    animation: fx-pulse 1.8s ease-in-out infinite;
+}
+
+#epoque-passe .intro h1 {
+    max-width: 14ch;
+    margin: 1.4rem auto 1.2rem;
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+}
+
+#epoque-passe .intro h1 em {
+    background: linear-gradient(100deg, var(--gold) 20%, var(--gold-2) 45%, #ffffff 50%, var(--gold-2) 55%, var(--gold) 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: italic;
+    animation: fx-shimmer 6s ease-in-out infinite;
+}
+
+#epoque-passe .intro h1 em .fx-w {
+    background: inherit;
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: fx-word 700ms var(--ease-out) forwards, fx-shimmer 6s ease-in-out infinite;
+    animation-delay: var(--d), 0s;
+}
+
+#epoque-passe .intro p {
+    color: var(--light);
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+    animation: fx-rise 900ms var(--ease-out) 500ms both;
+}
+
+/* ---------- Voyage ---------- */
+
+#epoque-passe .journey {
+    max-width: 1250px;
+    margin: auto;
+    padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 5vw, 4rem) 6rem;
+}
+
+#epoque-passe .station {
+    position: relative;
+    padding: 15px 0 50px 110px;
+    scroll-margin-top: 100px;
+}
+
+#epoque-passe .station-number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 4.2rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    text-shadow: 0 0 30px rgb(255 230 0 / 35%);
+}
+
+#epoque-passe .era-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+}
+
+#epoque-passe .era-label::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    content: "";
+}
+
+#epoque-passe .station h2 {
+    margin: 1.1rem 0 0.9rem;
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+#epoque-passe .station-description {
+    max-width: 38rem;
+    margin-bottom: 3rem;
+    color: var(--light);
+    font-size: 1.02rem;
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0.85;
+}
+
+/* ---------- Catégories ---------- */
+
+#epoque-passe .category {
+    margin-top: 4rem;
+}
+
+#epoque-passe .category-heading {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line-2);
+}
+
+#epoque-passe .category-heading h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+#epoque-passe .category-heading span {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgb(255 230 0 / 40%);
+    border-radius: 999px;
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+/* ---------- Grille des cartes ---------- */
+
+#epoque-passe .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* ---------- Cartes 3D ---------- */
+
+#epoque-passe .card {
+    perspective: 1200px;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    overflow: visible;
+}
+
+#epoque-passe .card-inner {
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#epoque-passe .card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+#epoque-passe .card-face {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface-solid);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 6%),
+        0 0 0 1px var(--line),
+        0 30px 60px -30px rgb(0 0 0 / 80%);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: box-shadow 350ms ease, transform 350ms var(--ease);
+}
+
+/* lumière dorée qui suit la souris */
+#epoque-passe .card-face::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), rgb(255 230 0 / 9%), transparent 70%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+/* liseré doré qui tourne autour de la carte */
+#epoque-passe .card-face::before {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), transparent 0 62%, rgb(249 232 21 / 80%) 78%, transparent 92%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: fx-rotate 6s linear infinite;
+    transition: opacity 350ms ease;
+}
+
+#epoque-passe .card:hover .card-face {
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 8%),
+        0 0 0 1px rgb(255 230 0 / 30%),
+        0 30px 70px -25px rgb(255 230 0 / 25%);
+}
+
+#epoque-passe .card:hover .card-face::before,
+#epoque-passe .card:hover .card-face::after {
+    opacity: 1;
+}
+
+#epoque-passe .card-front {
+    transform: rotateY(0deg);
+}
+
+#epoque-passe .card-back {
+    gap: 1.1rem;
+    min-height: 100%;
+    padding: 1.6rem;
+    overflow-y: auto;
+    transform: rotateY(180deg);
+}
+
+#epoque-passe .card-face > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Images ---------- */
+
+#epoque-passe .card-image {
+    position: relative;
+    height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--surface-2);
+}
+
+#epoque-passe .card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) brightness(0.85);
+    transform: scale(1.02);
+    transition: transform 900ms var(--ease-out), filter 600ms ease;
+}
+
+#epoque-passe .card:hover .card-image img {
+    filter: saturate(1) brightness(1);
+    transform: scale(1.08);
+}
+
+#epoque-passe .card-image::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 45%, rgb(26 26 26 / 95%));
+    content: "";
+    pointer-events: none;
+}
+
+#epoque-passe .card-image::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: 35%;
+    height: 3px;
+    background: var(--gold);
+    box-shadow: 0 0 14px var(--gold);
+    content: "";
+    transition: width 600ms var(--ease-out);
+}
+
+#epoque-passe .card:hover .card-image::after {
+    width: 100%;
+}
+
+#epoque-passe .card:nth-child(2) .card-image::after {
+    background: var(--lavender);
+    box-shadow: 0 0 14px var(--lavender);
+}
+
+#epoque-passe .card:nth-child(3) .card-image::after {
+    background: var(--red);
+    box-shadow: 0 0 14px var(--red);
+}
+
+/* ---------- Contenu ---------- */
+
+#epoque-passe .card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.4rem 1.4rem 1.5rem;
+}
+
+#epoque-passe .card-content small {
+    display: inline-block;
+    width: fit-content;
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+}
+
+#epoque-passe .card-content h4,
+#epoque-passe .card-back h4 {
+    margin: 0.7rem 0 0.6rem;
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+#epoque-passe .card-content p {
+    color: var(--light);
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.65;
+    opacity: 0.8;
+}
+
+/* ---------- Verso ---------- */
+
+#epoque-passe .card-back h4 {
+    margin: 0;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgb(255 230 0 / 45%);
+}
+
+#epoque-passe .card-back .extra-info {
+    flex: 1;
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border-left: 2px solid var(--lavender);
+    border-radius: 0 12px 12px 0;
+    background: rgb(255 255 255 / 3%);
+}
+
+#epoque-passe .card-back .extra-info p {
+    margin-bottom: 0.55rem;
+    color: var(--light);
+    font-size: 0.86rem;
+    font-weight: 300;
+    line-height: 1.65;
+    opacity: 0.85;
+}
+
+#epoque-passe .card-back .extra-info p:last-child {
+    margin-bottom: 0;
+}
+
+#epoque-passe .card-back .extra-info strong {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+#epoque-passe .card-back .extra-info a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    transition: color 200ms ease;
+}
+
+#epoque-passe .card-back .extra-info a:hover {
+    color: var(--gold);
+}
+
+/* ---------- Boutons ---------- */
+
+#epoque-passe .flip-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.6rem;
+    padding: 0.6rem 1.2rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: var(--gold-ink);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 30%), 0 10px 30px -10px rgb(255 230 0 / 60%);
+    transition: transform 200ms var(--ease), box-shadow 300ms ease;
+}
+
+#epoque-passe .flip-button::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%);
+    content: "";
+    transform: translateX(-120%);
+}
+
+#epoque-passe .flip-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 50%), 0 14px 40px -10px rgb(255 230 0 / 80%);
+}
+
+#epoque-passe .flip-button:hover::after {
+    transform: translateX(120%);
+    transition: transform 800ms var(--ease);
+}
+
+#epoque-passe .flip-button:active {
+    transform: scale(0.98);
+}
+
+#epoque-passe .flip-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+#epoque-passe .card-front .flip-button,
+#epoque-passe .card-back .flip-button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+#epoque-passe .card-content > p:not(.rebellion-message) {
+    margin-bottom: 1.3rem;
+}
+
+/* ---------- Weather Watcher (anomalie : lignes à l'envers) ---------- */
+
+#epoque-passe .weather-reverse .description-lines {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: top;
+}
+
+#epoque-passe .weather-reverse .description-lines span {
+    display: block;
+}
+
+/* ---------- Anomalie : la carte qui refuse d'être découverte ---------- */
+
+#epoque-passe .rebellion-message {
+    display: block;
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border: 1px dashed var(--lavender);
+    border-radius: 12px;
+    background: rgb(173 163 211 / 10%);
+    color: var(--lavender) !important;
+    font-family: var(--mono);
+    font-size: 0.74rem !important;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-align: center;
+    opacity: 1 !important;
+    transform: rotate(-1deg);
+}
+
+#epoque-passe .rebellion-message.shake {
+    animation: rebellionShake 0.4s ease;
+}
+
+@keyframes rebellionShake {
+    0%, 100% { transform: translateX(0) rotate(-1deg); }
+    20% { transform: translateX(-6px) rotate(-2deg); }
+    40% { transform: translateX(6px) rotate(2deg); }
+    60% { transform: translateX(-5px) rotate(-1deg); }
+    80% { transform: translateX(5px) rotate(1deg); }
+}
+
+/* ---------- Innovations et départements ---------- */
+
+#epoque-passe .cards-two {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+}
+
+#epoque-passe .cards-two .card,
+#epoque-passe .cards-two .card-inner {
+    height: 100%;
+}
+
+#epoque-passe .cards-two .card-image {
+    height: 230px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    #epoque-passe .cards,
+    #epoque-passe .cards-two {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #epoque-passe .journey {
+        padding: 2.8rem 1.1rem 4.5rem;
+    }
+
+    #epoque-passe .station {
+        padding-left: 0;
+        padding-top: 80px;
+    }
+
+    #epoque-passe .station-number {
+        font-size: 3.4rem;
+    }
+
+    #epoque-passe .category-heading {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    #epoque-passe .cards,
+    #epoque-passe .cards-two {
+        grid-template-columns: 1fr;
+    }
+
+    #epoque-passe .cards-two .card-image {
+        height: 200px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #epoque-passe .card-inner {
+        transition: none;
+    }
+
+    #epoque-passe .rebellion-message.shake {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   3. LE PRÉSENT — Mariem (CAMPUS VOICE)
+   ========================================================= */
+
+#epoque-present,
+#epoque-present * {
+    box-sizing: border-box;
+}
+
+#epoque-present h2,
+#epoque-present h3,
+#epoque-present p {
+    margin: 0;
+}
+
+/* ---------- En-tête CAMPUS VOICE ---------- */
+
+#epoque-present header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(2.5rem, 6vw, 4rem) 8% 1.5rem;
+}
+
+#epoque-present .logo {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fx-rise 900ms var(--ease-out) both;
+}
+
+#epoque-present .logo span {
+    background: linear-gradient(100deg, var(--gold) 20%, var(--gold-2) 45%, #ffffff 50%, var(--gold-2) 55%, var(--gold) 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: italic;
+    animation: fx-shimmer 6s ease-in-out infinite;
+}
+
+#epoque-present nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    animation: fx-rise 900ms var(--ease-out) 150ms both;
+}
+
+#epoque-present nav a {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--light);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 250ms ease, color 250ms ease, background-color 250ms ease;
+}
+
+#epoque-present nav a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgb(255 230 0 / 6%);
+}
+
+/* ---------- Navigation secondaire ---------- */
+
+#epoque-present .secondary-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.8rem;
+    padding: 1rem 8%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgb(255 255 255 / 2%);
+    animation: fx-rise 900ms var(--ease-out) 250ms both;
+}
+
+#epoque-present .secondary-nav a {
+    position: relative;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 250ms ease;
+}
+
+#epoque-present .secondary-nav a::before {
+    margin-right: 0.5rem;
+    color: var(--gold);
+    content: "›";
+}
+
+#epoque-present .secondary-nav a::after {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--gold);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease);
+}
+
+#epoque-present .secondary-nav a:hover {
+    color: var(--text);
+}
+
+#epoque-present .secondary-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Général ---------- */
+
+#epoque-present .container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+#epoque-present section {
+    padding: clamp(3.5rem, 7vw, 5rem) 0;
+}
+
+#epoque-present .section-title {
+    margin-bottom: 0.8rem;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+}
+
+#epoque-present .section-description {
+    max-width: 38rem;
+    margin-bottom: 2.2rem;
+    color: var(--light);
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0.85;
+}
+
+/* ---------- Formulaires ---------- */
+
+#epoque-present .form-box {
+    position: relative;
+    max-width: 800px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 6%),
+        0 0 0 1px var(--line),
+        0 40px 80px -30px rgb(0 0 0 / 80%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* liseré doré qui tourne autour du formulaire */
+#epoque-present .form-box::before {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), transparent 0 62%, rgb(249 232 21 / 75%) 78%, transparent 92%);
+    content: "";
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: fx-rotate 7s linear infinite;
+}
+
+/* lumière qui suit la souris */
+#epoque-present .form-box::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(320px circle at var(--cx, 50%) var(--cy, 50%), rgb(255 230 0 / 6%), transparent 70%);
+    content: "";
+    pointer-events: none;
+}
+
+#epoque-present .form-box > * {
+    position: relative;
+    z-index: 1;
+}
+
+#epoque-present .form-box h3 {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+}
+
+#epoque-present .form-group {
+    margin-bottom: 1.25rem;
+}
+
+#epoque-present .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#epoque-present input,
+#epoque-present select,
+#epoque-present textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 3%);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
+}
+
+#epoque-present input::placeholder,
+#epoque-present textarea::placeholder {
+    color: var(--faint);
+}
+
+#epoque-present select option {
+    background: var(--surface-solid);
+    color: var(--text);
+}
+
+#epoque-present input:hover,
+#epoque-present select:hover,
+#epoque-present textarea:hover {
+    border-color: rgb(255 255 255 / 28%);
+}
+
+#epoque-present input:focus,
+#epoque-present select:focus,
+#epoque-present textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgb(255 230 0 / 4%);
+    box-shadow: 0 0 0 4px rgb(255 230 0 / 12%);
+}
+
+#epoque-present textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#epoque-present button {
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#epoque-present .submit-btn {
+    position: relative;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: var(--gold-ink);
+    font-size: 0.95rem;
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 30%), 0 10px 30px -10px rgb(255 230 0 / 60%);
+    transition: transform 200ms var(--ease), box-shadow 300ms ease;
+}
+
+#epoque-present .submit-btn::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%);
+    content: "";
+    transform: translateX(-120%);
+}
+
+#epoque-present .submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 50%), 0 14px 40px -10px rgb(255 230 0 / 80%);
+}
+
+#epoque-present .submit-btn:hover::after {
+    transform: translateX(120%);
+    transition: transform 800ms var(--ease);
+}
+
+#epoque-present .submit-btn:active {
+    transform: scale(0.98);
+}
+
+#epoque-present button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+#epoque-present .campus-dialog {
+    width: min(28rem, calc(100% - 2rem));
+    padding: 2rem;
+    border: 1px solid var(--line-2);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 50% 0, rgb(255 230 0 / 8%), transparent 58%),
+        var(--surface-solid);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 3%), 0 40px 80px -20px rgb(0 0 0 / 90%);
+}
+
+#epoque-present .campus-dialog[open] {
+    animation: pop 450ms var(--ease-out) both;
+}
+
+#epoque-present .campus-dialog::backdrop {
+    background: rgb(13 13 13 / 76%);
+    backdrop-filter: blur(7px);
+}
+
+#epoque-present .campus-dialog__icon {
+    display: grid;
+    width: 3.4rem;
+    height: 3.4rem;
+    margin: 0 auto 1rem;
+    place-items: center;
+    border: 1px solid rgb(255 230 0 / 65%);
+    border-radius: 50%;
+    background: rgb(255 230 0 / 7%);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    box-shadow: 0 0 30px -8px rgb(255 230 0 / 55%);
+}
+
+#epoque-present .campus-dialog h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+}
+
+#epoque-present .campus-dialog p {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+#epoque-present .campus-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+#epoque-present .campus-dialog__button {
+    min-height: 2.8rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: var(--gold-ink);
+    box-shadow: 0 8px 24px -12px rgb(255 230 0 / 75%);
+    transition: transform 200ms var(--ease), box-shadow 250ms ease;
+}
+
+#epoque-present .campus-dialog__button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px -12px rgb(255 230 0 / 85%);
+}
+
+#epoque-present .campus-dialog__button--secondary {
+    border-color: var(--line-2);
+    background: rgb(255 255 255 / 4%);
+    color: var(--text);
+    box-shadow: none;
+}
+
+#epoque-present .campus-dialog__button--secondary:hover {
+    border-color: rgb(255 255 255 / 28%);
+    box-shadow: none;
+}
+
+/* ---------- Bande de recherche ---------- */
+
+#epoque-present .search-band {
+    padding: 2rem 8%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background:
+        radial-gradient(ellipse 50% 120% at 20% 50%, rgb(173 163 211 / 16%), transparent 70%),
+        rgb(255 255 255 / 2%);
+}
+
+#epoque-present .search-band input {
+    max-width: 600px;
+    padding: 0.95rem 1.2rem 0.95rem 2.8rem;
+    border-radius: 999px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23e8728f' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23e8728f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 1rem center / 18px no-repeat,
+        rgb(13 13 13 / 60%);
+}
+
+/* ---------- Propositions ---------- */
+
+#epoque-present .proposals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+#epoque-present .proposal-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.6rem;
+    overflow: visible;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 6%),
+        0 0 0 1px var(--line),
+        0 30px 60px -30px rgb(0 0 0 / 80%);
+    animation: fx-rise 700ms var(--ease-out) both;
+    transition: box-shadow 350ms ease, transform 350ms var(--ease);
+}
+
+#epoque-present .proposal-card:nth-child(2) { animation-delay: 90ms; }
+#epoque-present .proposal-card:nth-child(3) { animation-delay: 180ms; }
+#epoque-present .proposal-card:nth-child(4) { animation-delay: 270ms; }
+
+/* fine ligne lumineuse en haut de la carte */
+#epoque-present .proposal-card::before {
+    position: absolute;
+    top: 0;
+    left: 1.6rem;
+    right: 1.6rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 14px var(--gold);
+    content: "";
+}
+
+#epoque-present .proposal-card::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), rgb(255 230 0 / 8%), transparent 70%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+#epoque-present .proposal-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 8%),
+        0 0 0 1px rgb(255 230 0 / 25%),
+        0 30px 70px -25px rgb(255 230 0 / 22%);
+}
+
+#epoque-present .proposal-card:hover::after {
+    opacity: 1;
+}
+
+#epoque-present .proposal-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+#epoque-present .proposal-card h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+#epoque-present .proposal-category {
+    display: inline-block;
+    width: fit-content;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgb(173 163 211 / 45%);
+    border-radius: 999px;
+    background: rgb(173 163 211 / 12%);
+    color: var(--lavender);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+#epoque-present .proposal-description {
+    margin-bottom: 1rem;
+    color: var(--light);
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+#epoque-present .proposal-author {
+    margin-bottom: 1.1rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+}
+
+/* ---------- Anomalie : l'heure impossible ---------- */
+
+#epoque-present .anomaly-hour-container {
+    margin-top: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    border-left: 3px solid var(--red);
+    border-radius: 0 10px 10px 0;
+    background: rgb(232 114 143 / 8%);
+    transition: 0.3s;
+}
+
+#epoque-present .anomaly-hour-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+}
+
+#epoque-present .anomaly-hour {
+    display: block;
+    color: var(--red);
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-shadow: 0 0 18px rgb(232 114 143 / 45%);
+}
+
+#epoque-present .anomaly-hour-container:hover {
+    background: rgb(232 114 143 / 15%);
+    border-left-width: 6px;
+}
+
+/* ---------- Votes ---------- */
+
+#epoque-present .vote-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+    color: var(--light);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+}
+
+#epoque-present .percentage {
+    color: var(--gold);
+}
+
+#epoque-present .progress {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    margin-bottom: 1.2rem;
+    overflow: visible;
+    border-radius: 6px;
+    background: var(--line-2);
+}
+
+#epoque-present .progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    box-shadow: 0 0 12px rgb(255 230 0 / 70%);
+    transition: width 0.6s var(--ease-out);
+}
+
+#epoque-present .vote-buttons {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+#epoque-present .vote-buttons button {
+    flex: 1;
+    min-height: 2.6rem;
+    padding: 0.55rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 3%);
+    color: var(--text);
+    font-size: 0.88rem;
+    transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease, transform 200ms var(--ease);
+}
+
+#epoque-present .vote-buttons button:hover {
+    border-color: transparent;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: var(--gold-ink);
+    transform: translateY(-1px);
+}
+
+#epoque-present .vote-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---------- Anomalie : 104 % ---------- */
+
+#epoque-present .anomaly-percentage {
+    color: var(--red);
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-style: italic;
+    letter-spacing: 0;
+    text-shadow: 0 0 18px rgb(232 114 143 / 50%);
+}
+
+#epoque-present .anomaly-warning {
+    display: block;
+    margin: 0.5rem 0 1rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    background: var(--red);
+    color: var(--gold-ink);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-align: center;
+    box-shadow: 0 10px 30px -10px rgb(232 114 143 / 70%);
+    animation: fx-rise 500ms var(--ease-out) both;
+}
+
+#epoque-present .anomaly-progress {
+    margin-bottom: 2.2rem;
+}
+
+#epoque-present .anomaly-progress .progress-bar {
+    width: 104%;
+    max-width: none;
+    background: var(--red);
+    border-right: 4px solid var(--text);
+    box-shadow: 0 0 14px rgb(232 114 143 / 80%);
+}
+
+#epoque-present .anomaly-progress::after {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    content: "100% — LIMITE NORMALE";
+}
+
+/* ---------- Supprimer ---------- */
+
+#epoque-present .delete-btn {
+    margin-top: auto;
+    min-height: 2.5rem;
+    padding: 0.55rem;
+    border: 1px solid rgb(232 114 143 / 60%) !important;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--red);
+    font-size: 0.85rem;
+    transition: 0.25s;
+}
+
+#epoque-present .delete-btn:hover {
+    background: var(--red);
+    color: var(--gold-ink);
+}
+
+/* ---------- Pied de page ---------- */
+
+#epoque-present footer {
+    margin-top: 3rem;
+    padding: 1.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+#epoque-present footer span {
+    color: var(--gold);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 650px) {
+    #epoque-present header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #epoque-present .container {
+        width: 90%;
+    }
+
+    #epoque-present section {
+        padding: 2.8rem 0;
+    }
+
+    #epoque-present .form-box {
+        padding: 1.25rem;
+    }
+
+    #epoque-present .anomaly-percentage {
+        font-size: 1.8rem;
+    }
+}
+
+/* les ancres du Présent ne passent pas sous le menu collant */
+#epoque-present [id] {
+    scroll-margin-top: 96px;
+}
+
+@media (max-width: 760px) {
+    #epoque-present [id] {
+        scroll-margin-top: 130px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .era-enter,
+    .fx-w,
+    .fx-reveal,
+    #epoque-passe *,
+    #epoque-present *,
+    .site-header * {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .fx-w,
+    .fx-reveal {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   4. LE FUTUR — Enquête ORION (quiz)
+   ========================================================= */
+
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+#epoque-futur {
+    
+    --bg: #0d0d0d;
+    --bg-2: #141414;
+    --surface: rgb(26 26 26 / 82%);
+    --surface-solid: #1a1a1a;
+    --surface-2: #222222;
+    --line: rgb(255 255 255 / 8%);
+    --line-2: rgb(255 255 255 / 14%);
+    --text: #ffffff;
+    --muted: #a39dbf;
+    --faint: #5e5a72;
+    --gold: #ffe600;
+    --gold-2: #f9e815;
+    --gold-ink: #1a1a1a;
+    --red: #e8728f;
+    --blue: #ada3d3;
+    --lavender: #ada3d3;
+    --light: #f2f2f2;
+
+    --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --mx: 50%;
+    --my: 30%;
+}
+
+#epoque-futur,
+#epoque-futur *,
+#epoque-futur *::before,
+#epoque-futur *::after {
+    box-sizing: border-box;
+}
+
+#epoque-futur {
+    color-scheme: dark;
+}
+
+#epoque-futur {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse 80% 60% at 70% -10%, rgb(173 163 211 / 9%), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 0% 100%, rgb(255 230 0 / 6%), transparent 60%),
+        var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+#epoque-futur ::selection {
+    background: var(--gold);
+    color: var(--gold-ink);
+}
+
+#epoque-futur .mono {
+    font-family: var(--mono);
+}
+
+#epoque-futur .muted {
+    color: var(--muted);
+}
+
+#epoque-futur .hidden {
+    display: none !important;
+}
+
+#epoque-futur kbd {
+    display: inline-grid;
+    min-width: 1.5em;
+    padding: 0 0.35em;
+    place-items: center;
+    border: 1px solid var(--line-2);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: rgb(255 255 255 / 3%);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.78em;
+    line-height: 1.6;
+}
+
+#epoque-futur .sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#epoque-futur .glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgb(255 230 0 / 7%), transparent 65%);
+}
+
+#epoque-futur .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#epoque-futur .top {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.4rem clamp(1rem, 4vw, 3rem);
+}
+
+#epoque-futur .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+#epoque-futur .brand__mark {
+    width: 18px;
+    height: 18px;
+    fill: var(--gold);
+    animation: spin 18s linear infinite;
+}
+
+#epoque-futur .brand__name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+}
+
+#epoque-futur .brand__sub {
+    padding-left: 0.7rem;
+    border-left: 1px solid var(--line-2);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+#epoque-futur .top__progress {
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--line);
+}
+
+#epoque-futur .top__progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--gold) 40%, var(--gold-2));
+    box-shadow: 0 0 12px var(--gold);
+    transition: width 700ms var(--ease-out);
+}
+
+#epoque-futur .top__count {
+    margin: 0;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#epoque-futur .stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) minmax(0, 760px);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 3rem) 3rem;
+}
+
+#epoque-futur .stage.is-long {
+    align-items: start;
+}
+
+#epoque-futur .stage[inert] {
+    filter: blur(2px);
+}
+
+#epoque-futur .constellation {
+    position: sticky;
+    top: 2rem;
+    margin: 0;
+    text-align: center;
+}
+
+#epoque-futur .orion {
+    display: block;
+    width: 100%;
+    max-height: 62vh;
+    overflow: visible;
+}
+
+#epoque-futur .orion .guide {
+    stroke: rgb(255 255 255 / 9%);
+    stroke-width: 0.8;
+    stroke-dasharray: 2 4;
+}
+
+#epoque-futur .orion .link {
+    stroke: var(--text);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.55;
+    transition: stroke-dashoffset 900ms var(--ease-out), stroke 600ms ease;
+}
+
+#epoque-futur .orion .link.is-on {
+    stroke-dashoffset: 0;
+}
+
+#epoque-futur .orion.is-revealed .link {
+    stroke: var(--gold);
+    opacity: 0.7;
+}
+
+#epoque-futur .orion .meissa {
+    fill: var(--faint);
+}
+
+#epoque-futur .star {
+    color: var(--faint);
+    transition: color 700ms ease;
+}
+
+#epoque-futur .star__halo {
+    fill: currentColor;
+    opacity: 0;
+    filter: blur(5px);
+    transition: opacity 700ms ease;
+}
+
+#epoque-futur .star__ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.8;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#epoque-futur .star__core {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 600ms var(--ease-out);
+}
+
+#epoque-futur .star__label {
+    fill: var(--faint);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    transition: fill 600ms ease;
+}
+
+#epoque-futur .star[data-state="lit"] {
+    color: var(--text);
+}
+
+#epoque-futur .star[data-state="lit"] .star__halo {
+    opacity: 0.35;
+}
+
+#epoque-futur .star[data-state="lit"] .star__core {
+    transform: scale(1.25);
+}
+
+#epoque-futur .star[data-state="lit"] .star__label {
+    fill: var(--muted);
+}
+
+#epoque-futur .star.is-current {
+    color: var(--gold-2);
+}
+
+#epoque-futur .star.is-current .star__halo {
+    opacity: 0.5;
+}
+
+#epoque-futur .star.is-current .star__ring {
+    animation: ping 2.2s var(--ease-out) infinite;
+}
+
+#epoque-futur .star.is-current .star__label {
+    fill: var(--gold-2);
+}
+
+#epoque-futur .star[data-state="s2"] {
+    color: var(--gold-2);
+}
+
+#epoque-futur .star[data-state="s1"] {
+    color: var(--lavender);
+}
+
+#epoque-futur .star[data-state="s0"] {
+    color: var(--red);
+}
+
+#epoque-futur .star[data-state^="s"] .star__halo {
+    opacity: 0.6;
+}
+
+#epoque-futur .star[data-state="s2"] .star__core {
+    transform: scale(1.6);
+}
+
+#epoque-futur .star[data-state="s0"] .star__core {
+    animation: flicker 2.4s steps(1) infinite;
+}
+
+#epoque-futur .star[data-state^="s"] .star__label {
+    fill: currentColor;
+}
+
+#epoque-futur .constellation__caption {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#epoque-futur .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    margin-top: 0.6rem;
+    font-size: 0.72rem;
+}
+
+#epoque-futur .legend span::before {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+    content: "";
+}
+
+#epoque-futur .panel {
+    position: relative;
+    min-width: 0;
+}
+
+#epoque-futur .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.4rem;
+    color: var(--gold);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+#epoque-futur .pulse-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+#epoque-futur .pulse-dot::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    content: "";
+    animation: ping-dot 1.8s var(--ease-out) infinite;
+}
+
+#epoque-futur .pulse-dot--red {
+    background: var(--red);
+}
+
+#epoque-futur .display {
+    margin: 0 0 1.4rem;
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 9vw, 7rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+}
+
+#epoque-futur .display em {
+    background: linear-gradient(100deg, var(--gold) 20%, var(--gold-2) 45%, #ffffff 50%, var(--gold-2) 55%, var(--gold) 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: italic;
+    animation: shimmer 6s ease-in-out infinite;
+}
+
+#epoque-futur .display--sm {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+#epoque-futur .lead {
+    max-width: 34rem;
+    margin: 0 0 2.2rem;
+    color: var(--light);
+    font-size: 1.08rem;
+    font-weight: 300;
+}
+
+#epoque-futur .hint {
+    margin: 1.8rem 0 0;
+    color: var(--muted);
+    font-size: 0.74rem;
+}
+
+#epoque-futur .screen--intro > * {
+    animation: rise 900ms var(--ease-out) both;
+}
+
+#epoque-futur .screen--intro > :nth-child(2) { animation-delay: 80ms; }
+
+#epoque-futur .screen--intro > :nth-child(3) { animation-delay: 180ms; }
+
+#epoque-futur .screen--intro > :nth-child(4) { animation-delay: 280ms; }
+
+#epoque-futur .screen--intro > :nth-child(5) { animation-delay: 380ms; }
+
+#epoque-futur .presence-card {
+    max-width: 37rem;
+    margin: -0.5rem 0 1.8rem;
+    padding: 1.15rem 1.25rem 0.9rem;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background:
+        linear-gradient(135deg, rgb(255 230 0 / 4%), transparent 48%),
+        rgb(255 255 255 / 2%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 18px 42px -30px rgb(0 0 0 / 90%);
+}
+
+#epoque-futur .presence-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+#epoque-futur .presence-card__eyebrow {
+    margin: 0 0 0.15rem;
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+}
+
+#epoque-futur .presence-card__head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+#epoque-futur .presence-card__count {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+}
+
+#epoque-futur .presence-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#epoque-futur .presence-list__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    min-height: 2.7rem;
+    padding: 0.42rem 0;
+    border-top: 1px solid var(--line);
+}
+
+#epoque-futur .presence-user {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--light);
+    font-size: 0.84rem;
+}
+
+#epoque-futur .presence-user__avatar {
+    display: grid;
+    width: 1.65rem;
+    height: 1.65rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 4%);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+}
+
+#epoque-futur .presence-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+}
+
+#epoque-futur .presence-status > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #83d6a0;
+    box-shadow: 0 0 9px rgb(131 214 160 / 65%);
+}
+
+#epoque-futur .presence-list__item--unknown {
+    margin-top: 0.3rem;
+    padding: 0.6rem 0.65rem;
+    border: 1px dashed rgb(232 114 143 / 48%);
+    border-radius: 10px;
+    background: rgb(232 114 143 / 5%);
+}
+
+#epoque-futur .presence-list__item--unknown .presence-user {
+    color: var(--red);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+}
+
+#epoque-futur .presence-list__item--unknown .presence-user__avatar {
+    border-color: rgb(232 114 143 / 40%);
+    color: var(--red);
+}
+
+#epoque-futur .presence-status--unknown {
+    color: var(--red);
+}
+
+#epoque-futur .presence-status--unknown > span {
+    background: var(--red);
+    box-shadow: 0 0 9px rgb(232 114 143 / 70%);
+}
+
+#epoque-futur .presence-list__note {
+    grid-column: 1 / -1;
+    margin: 0 0 0 2.3rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+#epoque-futur .presence-card__foot {
+    margin: 0.65rem 0 0;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+}
+
+#epoque-futur .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 200ms var(--ease), border-color 200ms ease, background-color 200ms ease, box-shadow 300ms ease;
+}
+
+#epoque-futur .btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 250ms var(--ease);
+}
+
+#epoque-futur .btn:hover svg {
+    transform: translateX(3px);
+}
+
+#epoque-futur .btn--prev:hover svg {
+    transform: translateX(-3px);
+}
+
+#epoque-futur .btn:hover {
+    transform: translateY(-1px);
+    border-color: rgb(255 255 255 / 30%);
+}
+
+#epoque-futur .btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+#epoque-futur .btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+#epoque-futur .btn--gold {
+    border-color: transparent;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: var(--gold-ink);
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 30%), 0 10px 30px -10px rgb(255 230 0 / 60%);
+}
+
+#epoque-futur .btn--gold:hover {
+    border-color: transparent;
+    box-shadow: 0 0 0 1px rgb(249 232 21 / 50%), 0 14px 40px -10px rgb(255 230 0 / 80%);
+}
+
+#epoque-futur .btn--gold::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%);
+    content: "";
+    transform: translateX(-120%);
+}
+
+#epoque-futur .btn--gold:hover::after {
+    transform: translateX(120%);
+    transition: transform 800ms var(--ease);
+}
+
+#epoque-futur .btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+#epoque-futur .qcard {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 6%),
+        0 0 0 1px var(--line),
+        0 40px 80px -30px rgb(0 0 0 / 80%);
+    backdrop-filter: blur(14px);
+    animation: card-in 700ms var(--ease-out) both;
+}
+
+#epoque-futur .qcard[data-dir="prev"] {
+    animation-name: card-in-prev;
+}
+
+#epoque-futur .qcard::before {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), transparent 0 62%, rgb(249 232 21 / 75%) 78%, transparent 92%);
+    content: "";
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotate 7s linear infinite;
+}
+
+#epoque-futur .qcard.is-leaving {
+    animation: card-out-left 280ms var(--ease) forwards;
+}
+
+#epoque-futur .qcard.is-leaving[data-leave="prev"] {
+    animation-name: card-out-right;
+}
+
+#epoque-futur .qcard__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.6rem;
+    color: var(--muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+#epoque-futur .qcard__num {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+#epoque-futur .qcard__num strong {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0;
+    line-height: 0.8;
+}
+
+#epoque-futur .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+}
+
+#epoque-futur .tag svg {
+    width: 10px;
+    height: 10px;
+    fill: var(--gold);
+}
+
+#epoque-futur .qcard__q {
+    margin: 0 0 2rem;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 3.3vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: -0.005em;
+}
+
+#epoque-futur .w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.35em);
+    animation: word 650ms var(--ease-out) forwards;
+    animation-delay: var(--d);
+}
+
+#epoque-futur .choices {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    border: 0;
+}
+
+#epoque-futur .choice {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 1.1rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 2%);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 600ms var(--ease-out) forwards;
+    animation-delay: calc(350ms + var(--i) * 90ms);
+    transition: border-color 250ms ease, background-color 250ms ease, transform 250ms var(--ease);
+}
+
+#epoque-futur .choice::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(220px circle at var(--cx, 50%) var(--cy, 50%), rgb(255 230 0 / 10%), transparent 70%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+}
+
+#epoque-futur .choice:hover::before {
+    opacity: 1;
+}
+
+#epoque-futur .choice:hover {
+    border-color: var(--line-2);
+    background: rgb(255 255 255 / 3.5%);
+}
+
+#epoque-futur .choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#epoque-futur .choice:has(input:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+#epoque-futur .choice__key {
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    place-items: center;
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    transition: all 250ms ease;
+}
+
+#epoque-futur .choice__text {
+    color: var(--light);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    transition: color 250ms ease;
+}
+
+#epoque-futur .choice__check {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    transition: all 250ms ease;
+}
+
+#epoque-futur .choice__check svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--gold-ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+}
+
+#epoque-futur .choice.selected {
+    border-color: rgb(255 230 0 / 65%);
+    background: linear-gradient(90deg, rgb(255 230 0 / 12%), rgb(255 230 0 / 3%));
+    box-shadow: 0 0 0 1px rgb(255 230 0 / 25%), 0 10px 30px -15px rgb(255 230 0 / 50%);
+}
+
+#epoque-futur .choice.selected .choice__key {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--gold-ink);
+}
+
+#epoque-futur .choice.selected .choice__text {
+    color: var(--text);
+}
+
+#epoque-futur .choice.selected .choice__check {
+    border-color: var(--gold);
+    background: var(--gold);
+    transform: scale(1.08);
+}
+
+#epoque-futur .choice.selected .choice__check svg {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 400ms var(--ease-out) 80ms;
+}
+
+#epoque-futur .choice .ripple {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: rgb(249 232 21 / 35%);
+    pointer-events: none;
+    animation: ripple 700ms var(--ease-out) forwards;
+}
+
+#epoque-futur .choices.shake {
+    animation: shake 450ms var(--ease);
+}
+
+#epoque-futur .qnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+#epoque-futur .qnav .btn:only-child {
+    margin-left: auto;
+}
+
+#epoque-futur .qnav__dots {
+    display: flex;
+    gap: 6px;
+}
+
+#epoque-futur .qnav__dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line-2);
+    transition: all 300ms ease;
+}
+
+#epoque-futur .qnav__dots span.is-done {
+    background: var(--text);
+}
+
+#epoque-futur .qnav__dots span.is-current {
+    width: 20px;
+    border-radius: 3px;
+    background: var(--gold);
+}
+
+#epoque-futur .result {
+    animation: card-in 800ms var(--ease-out) both;
+}
+
+#epoque-futur .result__top {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+#epoque-futur .gauge {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+#epoque-futur .gauge svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+#epoque-futur .gauge__track {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 5;
+}
+
+#epoque-futur .gauge__fill {
+    fill: none;
+    stroke: url(#gauge-grad);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 326.73;
+    stroke-dashoffset: 326.73;
+    filter: drop-shadow(0 0 6px rgb(255 230 0 / 60%));
+    transition: stroke-dashoffset 1800ms var(--ease-out) 300ms;
+}
+
+#epoque-futur .gauge__num {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+#epoque-futur .gauge__num strong {
+    font-family: var(--serif);
+    font-size: 3.2rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+#epoque-futur .gauge__num small {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+}
+
+#epoque-futur .result__title {
+    margin: 0 0 0.6rem;
+}
+
+#epoque-futur .result__title .ch {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.4em) rotate(4deg);
+    animation: char 700ms var(--ease-out) forwards;
+    animation-delay: var(--d);
+}
+
+#epoque-futur .result__desc {
+    margin: 0;
+    color: var(--light);
+    font-weight: 300;
+}
+
+#epoque-futur .recap {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+#epoque-futur .recap li {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    animation: rise 600ms var(--ease-out) forwards;
+    animation-delay: calc(900ms + var(--i) * 110ms);
+}
+
+#epoque-futur .recap__n {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding-top: 0.15rem;
+}
+
+#epoque-futur .recap__star {
+    margin: 0 0 0.2rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#epoque-futur .recap__answer {
+    margin: 0;
+    color: var(--light);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+#epoque-futur .recap__best {
+    margin: 0.45rem 0 0;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--gold);
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+#epoque-futur .recap__best strong {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+#epoque-futur .recap__pts {
+    display: flex;
+    gap: 4px;
+    padding-top: 0.35rem;
+}
+
+#epoque-futur .recap__pts span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-2);
+}
+
+#epoque-futur .recap__pts span.on {
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+#epoque-futur .recap li[data-pts="0"] .recap__n {
+    color: var(--red);
+}
+
+#epoque-futur .prank {
+    margin: 0 0 1.75rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-style: italic;
+}
+
+#epoque-futur .troll {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    padding: 1.5rem;
+    place-items: center;
+    background: rgb(13 13 13 / 78%);
+    backdrop-filter: blur(10px);
+    animation: fade 400ms ease both;
+}
+
+#epoque-futur .troll__card {
+    width: min(100%, 560px);
+    padding: clamp(1.75rem, 5vw, 3rem);
+    border-radius: 22px;
+    background: var(--surface-solid);
+    box-shadow: 0 0 0 1px var(--line-2), 0 40px 90px -30px rgb(0 0 0 / 90%);
+    text-align: center;
+    animation: card-in 600ms var(--ease-out) both;
+}
+
+#epoque-futur .troll__card .display {
+    margin-bottom: 1rem;
+}
+
+#epoque-futur .troll__msg {
+    min-height: 3.4em;
+    margin: 0 0 1.25rem;
+    color: var(--light);
+    font-size: 1.05rem;
+}
+
+#epoque-futur .troll__msg.swap {
+    animation: rise 450ms var(--ease-out);
+}
+
+#epoque-futur .troll__pips {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 0.6rem;
+}
+
+#epoque-futur .troll__pips span {
+    width: 26px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line-2);
+    transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+
+#epoque-futur .troll__pips span.on {
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+#epoque-futur .troll__attempt {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+#epoque-futur .troll__btn {
+    width: min(100%, 17rem);
+    transition: left 220ms var(--ease-out), top 220ms var(--ease-out), box-shadow 300ms ease;
+}
+
+#epoque-futur .troll__btn.is-running {
+    position: fixed;
+    z-index: 51;
+    margin: 0;
+    transform: translate(-50%, -50%);
+}
+
+#epoque-futur .troll__btn.is-running:hover {
+    transform: translate(-50%, -50%) scale(1.03);
+}
+
+#epoque-futur .troll-ghost {
+    position: fixed;
+    z-index: 50;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: ghost 650ms var(--ease-out) forwards;
+}
+
+#epoque-futur .alert {
+    width: min(26rem, calc(100% - 2rem));
+    padding: 2rem;
+    border: 0;
+    border-radius: 20px;
+    background: var(--surface-solid);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 0 0 1px var(--line-2), 0 40px 80px -20px rgb(0 0 0 / 90%);
+}
+
+#epoque-futur .alert[open] {
+    animation: pop 450ms var(--ease-out) both;
+}
+
+#epoque-futur .alert::backdrop {
+    background: rgb(13 13 13 / 70%);
+    backdrop-filter: blur(6px);
+}
+
+#epoque-futur .alert.is-fallback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 100;
+    margin: 0;
+    translate: -50% -50%;
+    box-shadow:
+        0 0 0 100vmax rgb(13 13 13 / 70%),
+        0 0 0 1px var(--line-2),
+        0 40px 80px -20px rgb(0 0 0 / 90%);
+}
+
+#epoque-futur .alert__icon {
+    display: grid;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin: 0 auto 1rem;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-style: italic;
+    box-shadow: 0 0 30px -5px rgb(255 230 0 / 50%);
+}
+
+#epoque-futur .alert h2 {
+    margin: 0 0 0.4rem;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+#epoque-futur .alert p {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+#epoque-futur .foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 1rem 1.75rem;
+    font-size: 0.75rem;
+}
+
+#epoque-futur .foot__link {
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: color 200ms ease;
+}
+
+#epoque-futur .foot__link:hover,
+#epoque-futur .foot__link:focus-visible {
+    color: var(--gold);
+    outline: none;
+}
+
+@keyframes rotate {
+    to { --angle: 360deg; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 100% 0; }
+    50% { background-position: 0% 0; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+}
+
+@keyframes word {
+    to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes char {
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes card-in {
+    from { opacity: 0; transform: translateX(40px) scale(0.98); filter: blur(8px); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes card-in-prev {
+    from { opacity: 0; transform: translateX(-40px) scale(0.98); filter: blur(8px); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes card-out-left {
+    to { opacity: 0; transform: translateX(-40px) scale(0.98); filter: blur(8px); }
+}
+
+@keyframes card-out-right {
+    to { opacity: 0; transform: translateX(40px) scale(0.98); filter: blur(8px); }
+}
+
+@keyframes ping {
+    0% { opacity: 0.9; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes ping-dot {
+    0% { opacity: 0.8; transform: scale(1); }
+    100% { opacity: 0; transform: scale(3); }
+}
+
+@keyframes flicker {
+    0%, 70%, 100% { opacity: 1; }
+    72% { opacity: 0.2; }
+    76% { opacity: 0.9; }
+    80% { opacity: 0.3; }
+}
+
+@keyframes ripple {
+    to { opacity: 0; transform: scale(60); }
+}
+
+@keyframes shake {
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(3px); }
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: translateY(10px) scale(0.94); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes ghost {
+    from { opacity: 0.8; }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+@media (max-width: 900px) {
+    #epoque-futur .top {
+            grid-template-columns: auto auto;
+            gap: 0.8rem 1rem;
+    }
+    
+    #epoque-futur .top__progress {
+            grid-column: 1 / -1;
+            grid-row: 2;
+    }
+    
+    #epoque-futur .top__count {
+            justify-self: end;
+    }
+    
+    #epoque-futur .stage {
+            grid-template-columns: 1fr;
+            align-content: start;
+            gap: 1rem;
+    }
+    
+    #epoque-futur .constellation {
+            position: static;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+            align-items: center;
+            text-align: left;
+    }
+    
+    #epoque-futur .orion {
+            max-height: 150px;
+    }
+    
+    #epoque-futur .star__label {
+            display: none;
+    }
+    
+    #epoque-futur .constellation__caption {
+            margin: 0;
+    }
+    
+    #epoque-futur .legend {
+            justify-content: flex-start;
+    }
+    
+    
+}
+
+@media (max-width: 560px) {
+    #epoque-futur .brand__sub {
+            display: none;
+    }
+    
+    #epoque-futur .qnav {
+            flex-wrap: wrap;
+    }
+    
+    #epoque-futur .qnav__dots {
+            order: -1;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 0.4rem;
+    }
+    
+    #epoque-futur .qnav .btn {
+            flex: 1;
+    }
+    
+    #epoque-futur .result__top {
+            grid-template-columns: 1fr;
+            justify-items: start;
+    }
+    
+    #epoque-futur .gauge {
+            width: 120px;
+            height: 120px;
+    }
+    
+    #epoque-futur .choice {
+            gap: 0.75rem;
+            padding: 0.9rem;
+    }
+    
+    #epoque-futur .choice__check {
+            display: none;
+    }
+    
+    #epoque-futur .choice {
+            grid-template-columns: auto 1fr;
+    }
+    
+    
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #epoque-futur,
+    #epoque-futur *,
+    #epoque-futur *::before,
+    #epoque-futur *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+            animation-delay: 0ms !important;
+            animation-iteration-count: 1 !important;
+    }
+    
+    
+}
+

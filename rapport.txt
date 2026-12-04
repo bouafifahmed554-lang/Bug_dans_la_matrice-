@@ -1,0 +1,122 @@
+ANOMALIES REALISEES - DEFI "BUG DANS LA MATRICE"
+Projet CAMPUS VOICE
+=================================================
+
+INTRODUCTION
+------------
+Dans le cadre du defi Bug dans la Matrice, nous avons integre
+volontairement des anomalies dans le fonctionnement et l'affichage du
+site. Elles se cachent dans des elements qui semblent normaux au premier
+abord, afin d'attirer la curiosite et d'inviter l'utilisateur a remettre
+en question ce qu'il voit.
+
+Partie                                      Incoherences
+-----------------------------------------   ------------
+Passe (REISAR, Weather Watcher, cartes)     6
+Present (anomalies du site)                 4
+Futur (ORION Quiz)                          19
+-----------------------------------------   ------------
+TOTAL                                       29
+
+
+PASSE
+-----
+1. Projet REISAR
+   L'ordre des lignes de parole est inverse : l'utilisateur doit lire
+   du bas vers le haut.
+
+2. Projet Worldwide Weather Watcher
+   - Bouton "Je veux voir" : son etiquette change a chaque clic
+     ("Ne me decouvre pas" -> "Non !" -> "Mais tu ne comprends pas ?"
+     -> "Arrete de me harceler !" -> "Succes !"). Apres le 4e clic,
+     "Retour" affiche "Bon, tu as gagne !".
+   - Lignes inversees : meme anomalie que pour REISAR dans les
+     descriptions.
+
+3. Cartes d'evenements
+   Le titre ne correspond pas au contenu :
+   - "La Nuit de l'Info 2025" affiche le contenu de la "Journee Portes
+     Ouvertes 2026".
+   - "Journee Portes Ouvertes 2026" affiche le contenu de la Nuit de
+     l'Info 2026 a l'ESSTHS.
+   - "FAST - L'innovation par le collage" presente une innovation d'une
+     autre faculte que l'Ecole d'ingenieurs de Saint-Nazaire.
+
+
+PRESENT
+-------
+4. Une heure impossible
+   Dans la proposition "Amenagement d'un espace de detente" (section
+   "Propositions & Votes"), le dernier acces de l'auteur est 02:99, une
+   heure impossible. Au survol, le nom de l'auteur devient "Etudiant
+   #04", puis l'information initiale reapparait.
+
+5. Un pourcentage superieur a 100 %
+   Apres le vote sur la meme proposition, les resultats affichent
+   "26 votes positifs | 104 %". La barre de progression, en corail,
+   depasse sa limite et un message "LIMITE DEPASSEE - 104 %" apparait.
+   L'interface semble fiable mais est mathematiquement incoherente.
+
+6. Des choix impossibles dans les formulaires
+   Dans la section "Reclamations", les listes deroulantes contiennent
+   des options hors norme :
+   - Categorie : "Espace-temps / Batiment B-0"
+   - Priorite  : "Deja resolue hier"
+
+7. L'utilisateur invisible
+   Le site affiche une liste des utilisateurs en ligne :
+   - Etudiant 102 : en ligne
+   - Etudiant 204 : en ligne
+   - Administrateur : en ligne
+   - Vous : en ligne
+   Un cinquieme utilisateur, INCONNU, apparait et disparait sans
+   explication, comme si quelqu'un observait en arriere-plan.
+
+   Idee technique : WebSockets avec presence simulee. Chaque client se
+   connecte au serveur, qui diffuse la liste des connectes en temps
+   reel. Un minuteur cote serveur "connecte" et "deconnecte"
+   aleatoirement INCONNU, sans client reel derriere, et l'interface met
+   la liste a jour a chaque message de presence.
+
+Recapitulatif :
+Anomalie               Emplacement                    Element inhabituel
+---------------------  -----------------------------  ---------------------------
+Heure impossible       Proposition de detente         02:99
+Pourcentage anormal    Systeme de vote                104 % et 26 votes positifs
+Choix impossibles      Formulaire de reclamation      Batiment B-0 et "Deja
+                                                      resolue hier"
+Utilisateur invisible  Liste des utilisateurs en      INCONNU qui apparait et
+                       ligne                          disparait
+
+
+FUTUR : ORION QUIZ (19 incoherences)
+------------------------------------
+- Le bouton qui bouge (6) : il fuit la souris a chaque clic et saute
+  sans glisser, les utilisateurs au clavier perdent leur place, il
+  bouge encore apres le dernier clic, sa boite retrecit, et le defi est
+  impossible a passer sur telephone ou avec des difficultes motrices.
+- Structure de la page (3) : code duplique dont la copie est ignoree,
+  nombres ecrits a la main ("7", "14") qui deviennent faux si le quiz
+  change, niveaux de titres qui sautent une etape.
+- Comportement (3) : le passage a la question suivante fait tout relire
+  aux lecteurs d'ecran et renvoie le clavier en haut de page, le
+  resultat ne verifie que la question en cours, certains clics sont
+  traites deux fois.
+- Score et contenu (4) : les reponses negligentes rapportent 1 point,
+  la bonne reponse est toujours la plus longue, le texte melange
+  vouvoiement et tutoiement, les plages de scores des fins sont
+  inegales (6, 5 et 4).
+- Apparence (3) : une boite de resultat de la couleur du fond, une
+  hauteur de page qui saute sur telephone, un ecran de defi non annonce
+  comme bloquant aux outils d'assistance.
+
+
+CONCLUSION
+----------
+Les anomalies sont integrees dans des fonctionnalites familieres (une
+heure, un vote, des listes deroulantes, une liste d'utilisateurs) sans
+transformer le site en simple collection d'erreurs. Leur caractere
+inhabituel apparait progressivement et encourage l'utilisateur a
+verifier ce qu'une interface affiche.
+
+"Faire apparaitre l'inattendu au milieu du normal."

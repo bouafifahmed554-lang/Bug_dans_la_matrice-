@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>École d'ingénieurs à Saint-Nazaire</title>
+    <meta name="description" content="Un voyage à travers le temps : le passé, le présent et le futur du campus CESI de Saint-Nazaire.">
+
+    <!-- Polices des trois époques -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Fichier CSS unique -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fichier JavaScript unique -->
+    <script src="script.js" defer></script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1a'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23ffe600'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+<!-- =========================================================
+     AMBIANCE COMMUNE : ciel étoilé, halo, grain (les 3 époques)
+     ========================================================= -->
+
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- =========================================================
+     MENU DU TEMPS : LE PASSÉ · LE PRÉSENT · LE FUTUR
+     ========================================================= -->
+
+<header class="site-header">
+
+    <div class="logo">
+        École d'ingénieurs à Saint-Nazaire<span>.</span>
+    </div>
+
+    <nav>
+        <a href="#passe" class="active">LE PASSÉ</a>
+        <a href="#present">LE PRÉSENT</a>
+        <a href="#futur">LE FUTUR</a>
+    </nav>
+
+</header>
+
+<main id="contenu">
+
+<!-- =========================================================
+     ÉPOQUE 1 — LE PASSÉ (Fatma)
+     ========================================================= -->
+
+<div class="era is-active" id="epoque-passe" data-era="passe" data-title="École d'ingénieurs à Saint-Nazaire">
+
+<!-- INTRODUCTION -->
+
+<div class="intro">
+
+    <div class="small-title">
+        UN VOYAGE À TRAVERS LE TEMPS
+    </div>
+
+    <h1>Au-delà du <em>temps</em> et des souvenirs</h1>
+
+    <p>
+        Trois époques. Un voyage. Des découvertes infinies.
+    </p>
+
+</div>
+
+<div class="journey">
+
+    <!-- LE PASSÉ -->
+
+    <section class="station" id="passe">
+
+        <div class="station-number">01</div>
+
+        <div class="era-label">
+            PREMIÈRE ÉTAPE — LE PASSÉ
+        </div>
+
+        <h2>Découvrir notre passé</h2>
+
+        <p class="station-description">
+            Plongez dans les archives et découvrez les histoires
+            qui ont façonné notre établissement.
+        </p>
+
+        <!-- NOS PROJETS -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                <h3>Nos projets</h3>
+                <span>01 / PROJETS</span>
+            </div>
+
+            <div class="cards">
+
+                <!-- REISAR -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="reisar-2-2.jpg" alt="Robot REISAR">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>RECHERCHE & ROBOTIQUE · 2025</small>
+
+                        <h4>REISAR – Robot autonome d'inspection</h4>
+
+                        <p>
+                            Un robot hybride conçu pour inspecter les réseaux
+                            d'assainissement et préserver les ressources en eau.
+                        </p>
+
+                        <details class="card-details">
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info">
+
+                                <p>
+                                    <strong>Technologie :</strong>
+
+                                   <span> artificielle.</span>
+                                   <span>Robotique et </span>
+                                </p>
+
+                                <p>
+                                    <strong>Objectif :</strong>
+                                    <span> d'assainissement.</span>
+                                    <span>Inspecter les réseaux</span>
+                                </p>
+
+                                <p>
+                                    <strong>Particularité :</strong>
+                                    <span>et dans l'eau.</span>
+                                    <span> se déplacer sur terre</span>
+                                    <span>Robot hybride capable de </span>
+
+                                </p>
+
+                                <p>
+                                    <strong>Partenaires :</strong>
+                                    <span> et TRAAK.</span>
+                                    <span> PILGRIM TECHNOLOGY</span>
+                                    <span>Conscience Robotics</span>
+                                    <span> C'ESI LINEACT</span>
+                                </p>
+
+                                <p>
+                                    <a href="https://saint-nazaire.cesi.fr/fr/actualites/projet-reisar-nouveaux-ingenieurs/"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Présentation du projet ↗
+                                    </a>
+                                </p>
+
+                            </div>
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- WEATHER WATCHER -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="2img.jpg" alt="Station météorologique">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>IOT & ENVIRONNEMENT · 2025</small>
+
+                        <h4>Worldwide Weather Watcher</h4>
+
+                        <p>
+                            Création d'un prototype de station météorologique
+                            par des étudiants de deuxième année.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info weather-reverse">
+
+                                <p>
+                                    <strong>Présentation :</strong>
+                                    <span class="description-lines">
+
+                                        <span>à Saint-Nazaire.</span>
+                                        <span>Salon Trajectoire 2025</span>
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <strong>Participants :</strong>
+                                    <span class="description-lines">
+                                        <span> intégré.</span>
+                                        <span>du cycle préparatoire</span>
+                                        <span>deuxième année</span>
+                                        <span>Étudiants de </span>
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <strong>Objectif :</strong>
+                                    <span class="description-lines">
+
+                                        <span>station météo.</span>
+                                        <span>Concevoir un prototype de</span>
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <strong>Type :</strong>
+                                    <span class="description-lines">
+
+                                        <span>cinq semaines.</span>
+                                        <span>Projet étudiant de</span>
+                                    </span>
+                                </p>
+
+                                <p>
+                                    <a href="https://saint-nazaire.cesi.fr/fr/actualites/cesi-saint-nazaire-salon-trajectoire-2025-ateliers-et-projet-etudiant/"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Découvrir le projet ↗
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- ANIMAUX EN BOIS -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="3img.jpg" alt="Puzzle d'animaux en bois">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>FABRICATION NUMÉRIQUE · 2023</small>
+
+                        <h4>Animaux en bois</h4>
+
+                        <p>
+                            Création de puzzles d'animaux en bois grâce
+                            à la découpe laser et à la fabrication numérique.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info">
+
+                                <p><strong>Technique :</strong> Découpe laser de plaques de bois.</p>
+
+                                <p><strong>Participants :</strong> Étudiants de première année du cycle préparatoire.</p>
+
+                                <p><strong>Activité :</strong> Les enfants ont participé à la peinture et à l'assemblage des animaux.</p>
+
+                                <p><strong>Événement :</strong> Olympiades du numérique IBM, mai 2023.</p>
+
+                                <p>
+                                    <a href="https://saint-nazaire.cesi.fr/fr/actualites/rex-olympiades-du-numerique-ibm/"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Voir les réalisations étudiantes ↗
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- ÉVÉNEMENTS -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                <h3>Événements marquants</h3>
+                <span>02 / ÉVÉNEMENTS</span>
+            </div>
+
+            <div class="cards">
+
+                <!-- NUIT DE L'INFO -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="4img.jpg" alt="La Nuit de l'Info 2025">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>4–5 DÉCEMBRE 2025</small>
+
+                        <h4>La Nuit de l'Info 2025</h4>
+
+                        <p>
+                            Une compétition informatique nationale pendant
+                            laquelle les étudiants développent une application
+                            web en une seule nuit, en équipe.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info">
+
+                                <p><strong>Date :</strong> 7 mars 2026.</p>
+                                <p><strong>Type :</strong> Journée de découverte.</p>
+                                <p><strong>Au programme :</strong> Découverte des formations, visite des laboratoires et du FabLab.</p>
+                                <p><strong>Rencontres :</strong> Échanges avec les étudiants et les enseignants.</p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- PORTES OUVERTES -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="6img.jpg" alt="Journée Portes Ouvertes 2026">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>7 MARS 2026</small>
+
+                        <h4>Journée Portes Ouvertes 2026</h4>
+
+                        <p>
+                            Une journée pour découvrir les formations,
+                            visiter les laboratoires et le FabLab,
+                            et rencontrer les étudiants et enseignants.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+
+                            <div class="extra-info">
+
+                                <p><strong>Date :</strong> 3 et 4 décembre 2025.</p>
+                                <p><strong>Type :</strong> Compétition informatique.</p>
+                                <p><strong>Activité :</strong> Création d'une application web en équipe pendant une nuit.</p>
+                                <p><strong>Objectif :</strong> Mettre à l'épreuve la créativité, la programmation et le travail d'équipe.</p>
+                                <p><strong>lieu: :</strong> ESSTHS</p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- STUDENT LIFE DAY -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="fimg.jpg" alt="Student Life Day">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>VIE ÉTUDIANTE</small>
+
+                        <h4>Student Life Day</h4>
+
+                        <p>
+                            Une journée consacrée à la vie associative :
+                            découverte des clubs, échanges entre étudiants
+                            et activités de team building.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info">
+
+                                <p><strong>Thème :</strong> Vie étudiante et associative.</p>
+                                <p><strong>Activités :</strong> Découverte des clubs et associations.</p>
+                                <p><strong>Rencontres :</strong> Échanges entre étudiants.</p>
+                                <p><strong>Objectif :</strong> Favoriser les rencontres, la cohésion et l'esprit d'équipe.</p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- INNOVATIONS ET DÉPARTEMENTS -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                <h3>Innovations et départements</h3>
+                <span>03 / DÉCOUVERTES</span>
+            </div>
+
+            <div class="cards cards-two">
+
+                <!-- FAST -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="12img.jpg"
+                             alt="Plateforme FAST de recherche sur le collage structurel">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>INNOVATION & RECHERCHE · 2026</small>
+
+                        <h4>FAST – L'innovation par le collage</h4>
+
+                        <p>
+                            Une plateforme de recherche dédiée aux technologies
+                            de collage structurel pour concevoir des assemblages
+                            industriels plus légers et durables.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info">
+
+                                <p>
+                                    <strong>Nom complet :</strong>
+                                    French Hub on Adhesion Science and Technology (FAST).
+                                </p>
+
+                                <p><strong>Année :</strong> Annonce officielle en mai 2026.</p>
+
+                                <p><strong>Localisation :</strong> Campus CESI de Saint-Nazaire.</p>
+
+                                <p><strong>Recherche :</strong> Science de l'adhésion et collage structurel.</p>
+
+                                <p>
+                                    <strong>Applications :</strong>
+                                    Aéronautique, construction navale, automobile,
+                                    bâtiment et énergies marines renouvelables.
+                                </p>
+
+                                <p>
+                                    <strong>Objectif :</strong>
+                                    Développer des solutions d'assemblage innovantes,
+                                    légères et durables pour l'industrie.
+                                </p>
+
+                                <p>
+                                    <a href="https://saint-nazaire.cesi.fr/fr/actualites/fast-plateforme-collage-structurel-recherche/"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Découvrir la plateforme FAST ↗
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- INFORMATIQUE -->
+
+                <article class="card">
+
+                    <div class="card-image">
+                        <img src="10img.jpg"
+                             alt="Informatique et technologies numériques">
+                    </div>
+
+                    <div class="card-content">
+
+                        <small>FORMATION & NUMÉRIQUE · DEPUIS 2020</small>
+
+                        <h4>Informatique & Numérique</h4>
+
+                        <p>
+                            Le développement des formations en informatique
+                            et technologies numériques sur le campus
+                            CESI de Saint-Nazaire.
+                        </p>
+
+                        <details class="card-details">
+
+                            <summary>
+                                <span class="more">VOIR PLUS +</span>
+                                <span class="less">VOIR MOINS −</span>
+                            </summary>
+
+                            <div class="extra-info">
+
+                                <p>
+                                    <strong>Année :</strong>
+                                    2020, lancement de formations informatiques mentionnées dans les sources.
+                                </p>
+
+                                <p><strong>Domaine :</strong> Informatique et technologies numériques.</p>
+
+                                <p><strong>Campus :</strong> CESI Saint-Nazaire.</p>
+
+                                <p>
+                                    <strong>Objectif :</strong>
+                                    Former des professionnels capables de concevoir
+                                    et développer des solutions numériques.
+                                </p>
+
+                                <p>
+                                    <strong>Particularité :</strong>
+                                    Un domaine en lien avec les évolutions technologiques
+                                    et les besoins des entreprises.
+                                </p>
+
+                                <p>
+                                    <a href="https://saint-nazaire.cesi.fr/"
+                                       target="_blank" rel="noopener noreferrer">
+                                        Site officiel du CESI Saint-Nazaire ↗
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+</div>
+
+<!-- =========================================================
+     ÉPOQUE 2 — LE PRÉSENT (Mariem · CAMPUS VOICE)
+     ========================================================= -->
+
+<div class="era" id="epoque-present" data-era="present" data-title="CAMPUS VOICE">
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">CAMPUS <span>VOICE</span></div>
+
+    <nav>
+        <a href="#reclamations">Réclamations</a>
+        <a href="#propositions">Propositions & Votes</a>
+    </nav>
+</header>
+
+<div class="secondary-nav">
+    <a href="#reclamations">Déposer une réclamation</a>
+    <a href="#propositions">Proposer une idée</a>
+    <a href="#propositions">Participer aux votes</a>
+</div>
+
+<!-- RECLAMATIONS -->
+
+<section id="reclamations">
+    <div class="container">
+
+        <h2 class="section-title">Déposer une réclamation</h2>
+
+        <p class="section-description">
+            Un problème sur le campus ?
+            Faites entendre votre voix et aidez-nous à améliorer
+            la vie étudiante.
+        </p>
+
+        <div class="form-box">
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label for="complaintName">Nom complet</label>
+                    <input type="text" id="complaintName"
+                    placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintEmail">Adresse e-mail</label>
+                    <input type="email" id="complaintEmail"
+                    placeholder="exemple@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintCategory">Catégorie</label>
+
+                    <select id="complaintCategory" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option>Infrastructure</option>
+                        <option>Restauration</option>
+                        <option>Enseignement</option>
+                        <option>Vie étudiante</option>
+                        <option>Informatique</option>
+
+                        <!-- ANOMALIE -->
+                        <option>Espace-temps / Bâtiment B-0</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintPriority">Priorité</label>
+
+                    <select id="complaintPriority" required>
+                        <option value="">Choisir une priorité</option>
+                        <option>Faible</option>
+                        <option>Moyenne</option>
+                        <option>Élevée</option>
+
+                        <!-- ANOMALIE -->
+                        <option>Déjà résolue hier</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintSubject">Sujet</label>
+                    <input type="text" id="complaintSubject"
+                    placeholder="Sujet de votre réclamation" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintDescription">Description</label>
+                    <textarea id="complaintDescription"
+                    placeholder="Décrivez votre problème..."
+                    required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Envoyer ma réclamation
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- PROPOSALS SEARCH -->
+
+<div class="search-band">
+    <div class="container">
+        <input type="search" id="searchInput"
+        placeholder="Rechercher une proposition...">
+    </div>
+</div>
+
+<!-- PROPOSALS -->
+
+<section id="propositions">
+    <div class="container">
+
+        <h2 class="section-title">Propositions & Votes</h2>
+
+        <p class="section-description">
+            Une idée pour améliorer notre campus ?
+            Partagez-la et laissez les autres étudiants voter.
+        </p>
+
+        <!-- PROPOSAL FORM -->
+
+        <div class="form-box">
+
+            <h3 style="margin-bottom:20px;">
+                Déposer une proposition
+            </h3>
+
+            <form id="proposalForm">
+
+                <div class="form-group">
+                    <label for="proposalTitle">
+                        Titre de la proposition
+                    </label>
+                    <input type="text" id="proposalTitle"
+                    placeholder="Titre de votre idée" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalCategory">Catégorie</label>
+
+                    <select id="proposalCategory" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option>Vie étudiante</option>
+                        <option>Infrastructure</option>
+                        <option>Environnement</option>
+                        <option>Technologie</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalAuthor">Votre nom</label>
+                    <input type="text" id="proposalAuthor"
+                    placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalDescription">Description</label>
+                    <textarea id="proposalDescription"
+                    placeholder="Expliquez votre proposition..."
+                    required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Publier ma proposition
+                </button>
+
+            </form>
+        </div>
+
+        <!-- PROPOSAL CARDS -->
+
+        <div class="proposals-grid" id="proposalsGrid"></div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 <span>CAMPUS VOICE</span> - Votre voix compte.</p>
+</footer>
+
+<dialog id="campus-dialog" class="campus-dialog" aria-labelledby="campus-dialog-title" aria-describedby="campus-dialog-message">
+    <div class="campus-dialog__icon" aria-hidden="true">✓</div>
+    <h2 id="campus-dialog-title">CAMPUS VOICE</h2>
+    <p id="campus-dialog-message"></p>
+    <div class="campus-dialog__actions">
+        <button id="campus-dialog-cancel" class="campus-dialog__button campus-dialog__button--secondary" type="button" hidden>Annuler</button>
+        <button id="campus-dialog-confirm" class="campus-dialog__button" type="button">D'accord</button>
+    </div>
+</dialog>
+
+</div>
+
+<!-- =========================================================
+     ÉPOQUE 3 — LE FUTUR (Enquête ORION · quiz)
+     ========================================================= -->
+
+<div class="era" id="epoque-futur" data-era="futur" data-title="Enquête ORION — Quiz">
+
+    <header class="top">           
+        <div class="brand">
+            <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg>
+            <span class="brand__name">ORION</span>
+            <span class="brand__sub">Unité d'enquête</span>
+        </div>
+        <div class="top__progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        <p class="top__count mono" aria-live="polite"><span id="count-current">00</span><span class="muted"> / 07</span></p>
+    </header>
+
+    <div class="stage">
+        <aside class="constellation" aria-label="Constellation d'Orion : une étoile par situation">
+            <svg id="orion" class="orion" viewBox="0 0 300 400" role="img" aria-label="Constellation d'Orion"></svg>
+            <p id="star-caption" class="constellation__caption mono">7 étoiles éteintes</p>
+        </aside>
+
+        <section class="panel">
+            <!-- Accueil -->
+            <div id="intro" class="screen screen--intro">
+                <p class="kicker mono"><span class="pulse-dot" aria-hidden="true"></span>Dossier classé · 7 situations</p>
+                <h1 class="display">Enquête <em>ORION</em></h1>
+                <p class="lead">Analysez les contradictions, vérifiez les preuves et choisissez la meilleure réaction à chaque situation. Chaque décision rallume une étoile.</p>
+                <section class="presence-card" aria-labelledby="presence-title">
+                    <header class="presence-card__head">
+                        <div>
+                            <p class="presence-card__eyebrow mono">ANOMALIE 04 · PRÉSENCE RÉSEAU</p>
+                            <h2 id="presence-title">L'utilisateur invisible</h2>
+                        </div>
+                        <span class="presence-card__count mono">05 PRÉSENCES</span>
+                    </header>
+                    <ul class="presence-list" aria-label="Liste statique des utilisateurs connectés">
+                        <li class="presence-list__item">
+                            <span class="presence-user"><span class="presence-user__avatar">S1</span>Étudiant 102</span>
+                            <span class="presence-status"><span aria-hidden="true"></span>En ligne</span>
+                        </li>
+                        <li class="presence-list__item">
+                            <span class="presence-user"><span class="presence-user__avatar">S2</span>Étudiant 204</span>
+                            <span class="presence-status"><span aria-hidden="true"></span>En ligne</span>
+                        </li>
+                        <li class="presence-list__item">
+                            <span class="presence-user"><span class="presence-user__avatar">AD</span>Administrateur</span>
+                            <span class="presence-status"><span aria-hidden="true"></span>En ligne</span>
+                        </li>
+                        <li class="presence-list__item">
+                            <span class="presence-user"><span class="presence-user__avatar">VO</span>Vous</span>
+                            <span class="presence-status"><span aria-hidden="true"></span>En ligne</span>
+                        </li>
+                        <li class="presence-list__item presence-list__item--unknown">
+                            <span class="presence-user"><span class="presence-user__avatar">?</span>UNKNOWN</span>
+                            <span class="presence-status presence-status--unknown"><span aria-hidden="true"></span>Signal instable</span>
+                            <p class="presence-list__note">Apparaît puis disparaît sans explication.</p>
+                        </li>
+                    </ul>
+                    <p class="presence-card__foot mono">SOURCE : JOURNAL DE SESSION · DONNÉES FIGÉES</p>
+                </section>
+                <button id="start-btn" class="btn btn--gold" type="button">
+                    Ouvrir le dossier
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <p class="hint mono">Raccourcis : <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pour répondre · <kbd>←</kbd> <kbd>→</kbd> pour naviguer</p>
+            </div>
+
+            <!-- Questionnaire (rempli par script.js) -->
+            <div id="quiz-container" class="screen hidden" aria-live="polite"></div>
+
+            <!-- Résultat -->
+            <div id="result-container" class="screen hidden" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <footer class="foot">
+        <a class="foot__link" href="https://lineact.cesi.fr/" target="_blank" rel="noopener noreferrer">LINEACT</a>
+        <span class="mono muted">Nuit de l'Info 2026</span>
+    </footer>
+
+    <!-- Dernier défi -->
+    <section id="troll-container" class="troll hidden" aria-labelledby="troll-title">
+        <div class="troll__card">
+            <p class="kicker mono"><span class="pulse-dot pulse-dot--red" aria-hidden="true"></span>ORION · Dernier défi</p>
+            <h2 id="troll-title" class="display display--sm">Résultat presque prêt…</h2>
+            <p id="troll-message" class="troll__msg" aria-live="polite">ORION a caché le bouton du résultat. Attrape-le sept fois pour débloquer ta fin !</p>
+            <div class="troll__pips" id="troll-pips" aria-hidden="true"></div>
+            <p id="troll-attempt" class="troll__attempt mono">Épreuve 0 / 7</p>
+            <button id="troll-result-button" class="btn btn--gold troll__btn" type="button">Débloquer mon résultat</button>
+        </div>
+    </section>
+
+    <dialog id="validation-dialog" class="alert" aria-labelledby="validation-title" aria-describedby="validation-message">
+        <div class="alert__icon" aria-hidden="true">!</div>
+        <h2 id="validation-title">Une petite vérification</h2>
+        <p id="validation-message">Choisissez une réponse avant de continuer.</p>
+        <button id="close-validation-dialog" class="btn btn--gold" type="button">D'accord</button>
+    </dialog>
+
+</div>
+
+</main>
+
+</body>
+</html>
